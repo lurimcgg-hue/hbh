@@ -1,0 +1,521 @@
+revonmines:
+  universal:
+    mine:
+      save-exception: "%p &cCould not save mine {0}!"
+      delete-exception: "%p &cCould not delete mine {0}!"
+
+  commandsystem:
+    unknown-command: "%p &7&7Unknown command."
+    only-players: "%p &cOnly players may execute this command!"
+    no-permission: "%p &cYou do not have the permissions to do that!"
+    mine-not-exist: "%p &cMine does not exist!"
+    invalid-target: "%p &6{0} &cis an invalid target!"
+    no-mines: "%p &cNo mines found!"
+    no-pending-confirmation: "%p &7You have no pending confirmations."
+    error: "%p &cSomething went wrong for &6{0}&c. Check the console."
+    query-all:
+      header:
+        - ""
+        - "&6Querying all mines..."
+        - ""
+      entry: "&7>> &f{0}"
+      footer:
+        - ""
+        - "&6Applied to &a{0} &6targets."
+        - ""
+
+  command:
+    generic:
+      help:
+        header: "&8&m----------------&r &6ʀᴇᴠᴏɴᴍɪɴᴇꜱ &7v{0} &8&m----------------"
+        description: "Shows this help message."
+        usage: "/rm help"
+      list:
+        header: "&8&m----------------&r &6Mines &8&m----------------"
+        description: "Lists all mines."
+        usage: "/rm list"
+      reload:
+        success: "%p &7&aReloaded ʀᴇᴠᴏɴᴍɪɴᴇꜱ."
+        unsupported: "%p &cReloading is not supported yet!"
+        description: "Reloads ʀᴇᴠᴏɴᴍɪɴᴇꜱ."
+        usage: "/rm reload"
+      confirm:
+        header: "%p &c⚠ This will affect &6{0} &ctargets!"
+        footer: "%p &6/rm confirm &7to proceed."
+        description: "Confirms a pending action."
+        usage: "/rm confirm"
+      undo:
+        empty: "%p &7You have nothing to undo."
+        success: "%p &aRestored &e{0} &amines."
+        footer: "%p &7{0}"
+        description: "Undoes changes."
+        usage: "/rm undo"
+      redo:
+        empty: "%p &7You have nothing to redo."
+        success: "%p &aRedid &e{0} &amines."
+        footer: "%p &7Redo: {0}"
+        description: "Redoes changes."
+        usage: "/rm redo"
+
+    mine:
+      create:
+        mine-exists: "%p &cMine &6{0} &calready exists!"
+        region-exists: "%p &cRegion &6{0} &calready exists!"
+        incomplete-region: "%p &cYou must select a region!"
+        invalid-name: "%p &cInvalid name! Use letters, numbers, - and _ (mine:region:composition)."
+        invalid-schematic: "%p &cCould not load schematic &6{0}&c!"
+        success: "%p &7Mine &e{0} &7has been created."
+        region-success: "%p &7Region &e{0} &7has been created in &e{1}&7."
+        description: "Creates a mine, region or composition."
+        usage: "/rm create <mine[:region[:composition]]> [schematic]"
+
+      composition:
+        create:
+          composition-exists: "%p &cComposition &6{0} &calready exists!"
+          success: "%p &7Composition &e{0} &7has been created in &e{2}:{1}&7."
+
+      debug:
+        description: "Debugs a mine."
+        usage: "/rm debug <mine>"
+
+      delete:
+        io-exception: "%p &cCould not delete mine file!"
+        success: "%p &e{0} &7has been deleted."
+        description: "Deletes a mine, region or composition."
+        usage: "/rm delete <target>"
+
+      displayname:
+        success: "%p &7Display name changed from &e{0} &7to &a{1}&7."
+        description: "Sets the display name of a mine."
+        usage: "/rm displayname <mine> <displayname>"
+
+      gui:
+        description: "Opens the mine list gui or gui of a mine."
+        usage: "/rm gui [mine]"
+
+      info:
+        description: "Shows information about a mine."
+        usage: "/rm info <mine>"
+
+      redefine:
+        success: "%p &7Region &e{0} &7has been redefined."
+        description: "Redefines a region to your selection."
+        usage: "/rm redefine <mine[:region]>"
+
+      rename:
+        success: "%p &7Mine &e{0} &7has been renamed to &a{1}&7."
+        description: "Renames a mine."
+        usage: "/rm rename <mine> <new-name>"
+
+      reset:
+        success: "%p &e{0} &7has been reset."
+        description: "Resets a mine or region."
+        usage: "/rm reset <mine[:region]>"
+
+      resetmode:
+        invalid: "%p &cInvalid reset mode &6{0}&c!"
+        success: "%p &7Reset mode of &e{0} &7set to &a{1}&7."
+        description: "Sets the reset mode of a mine."
+        usage: "/rm resetmode <mine> <time|percentage|time_percentage>"
+
+      resetpercentage:
+        invalid: "%p &cInvalid reset percentage!"
+        success: "%p &7Reset percentage of &e{0} &7set to &a{1}%&7."
+        description: "Sets the reset percentage of a mine."
+        usage: "/rm resetpercentage <mine> <percentage>"
+
+      set:
+        invalid-blockstate: "%p &cInvalid block: &7{0}"
+        invalid-number: "%p &cYour chance must be a number!"
+        invalid-chance: "%p &cYour chance must be between 0 and 100%!"
+        invalid-region: "%p &cYou must select a region first!"
+        invalid-composition: "%p &cComposition is invalid!"
+        success: "%p &7Set &e{1} &7to &a{2}% &7for mine &6{0} {3} {4}&7. You have &6{5}%&7 left over."
+        description: "Adds a block to a composition."
+        usage: "/rm set <target> <block> [chance]"
+
+      setresetteleport:
+        success: "%p &7Reset teleport set for &e{0}&7."
+        description: "Sets where players are sent when a mine resets."
+        usage: "/rm setresetteleport <target>"
+
+      setteleport:
+        success: "%p &7Teleport set for &e{0}&7."
+        description: "Sets the teleport location."
+        usage: "/rm setteleport <target>"
+
+      start:
+        success: "%p &e{0} &7has been started."
+        description: "Starts a mine, region or composition."
+        usage: "/rm start <target>"
+
+      starttasks:
+        success: "%p &7Started all mine tasks."
+        description: "Starts all mine tasks."
+        usage: "/rm starttasks"
+
+      stop:
+        success: "%p &e{0} &7has been stopped."
+        description: "Stops a mine, region or composition."
+        usage: "/rm stop <target>"
+
+      stoptasks:
+        success: "%p &7Stopped all mine tasks."
+        description: "Stops all mine tasks."
+        usage: "/rm stoptasks"
+
+      sync:
+        success: "%p &7Synced all mines."
+        description: "Reloads all mines from their files."
+        usage: "/rm sync"
+
+      teleport:
+        success: "%p &7Teleported to &e{0}&7."
+        success-other: "%p &7Teleported &a{0} &7to &e{1}&7."
+        not-set: "%p &cNo teleport location set for &6{0}&c!"
+        description: "Teleports you or a player to a mine."
+        usage: "/rm teleport <target> [player]"
+
+      teleportplayers:
+        success: "%p &7Teleport players set to &a{0} &7for &e{1}&7."
+        description: "Whether players inside are teleported out on reset."
+        usage: "/rm teleportplayers <target> <true|false>"
+
+      timer:
+        invalid-format: "%p &cInvalid time unit &6{0}&c!"
+        success: "%p &7Set reset delay."
+        description: "Sets the reset delay of a mine."
+        usage: "/rm timer <mine> <amount> [s|m|h|d]"
+
+      unset:
+        success: "%p &7Unset &e{0} &7of &e{1}&7."
+        unknown-flag: "%p &cUnknown flag &6{0}&c!"
+        description: "Unsets a flag so it is inherited again."
+        usage: "/rm unset <target> <flag>"
+
+      warn:
+        success: "%p &7Set warning settings."
+        description: "Configures warning settings."
+        usage: "/rm warn <mine> <...>"
+
+GUI:
+  Universal:
+    Previous-Page:
+      Name: "&6&lPrevious Page"
+      Lore:
+        - ""
+        - "&7Opens the previous page if there is one"
+    Next-Page:
+      Name: "&6&lNext Page"
+      Lore:
+        - ""
+        - "&7Opens the next page if there is one"
+    Close:
+      Name: "&4&lClose"
+      Lore:
+        - ""
+        - "&7Closes the menu"
+    Back-To-Mine-Menu:
+      Name: "&6&lBack"
+      Lore:
+        - ""
+        - "&7Goes back to mine menu"
+    Back-To-Composition-Menu:
+      Name: "&6&lBack"
+      Lore:
+        - ""
+        - "&7Goes back to composition menu"
+    Back-To-Block-Menu:
+      Name: "&6&lBack"
+      Lore:
+        - ""
+        - "&7Goes back to block menu"
+    Increase-By: "&aIncrease by %number%"
+    Decrease-By: "&cDecrease by %number%"
+  Mine-List-Menu:
+    Title: "&eMines"
+  Mine-Menu:
+    Title: "&e%mine%"
+    Items:
+      Configure-Composition:
+        Name: "&6Configure composition"
+        Lore:
+          - ""
+          - "&eComposition: &c%chance%%"
+      Configure-Delay:
+        Name: "&6Configure reset delay"
+        Lore:
+          - "&fReset by delay"
+          - ""
+          - "&eReset delay: &c%delay%"
+          - "&eReset percentage: &c%percentage%"
+          - ""
+          - "&a&lRight click to switch modes"
+      Configure-Percentage:
+        Name: "&6Configure reset percentage"
+        Lore:
+          - "&fReset by percentage"
+          - ""
+          - "&eReset delay: &c%delay%"
+          - "&eReset percentage: &c%percentage%"
+          - ""
+          - "&a&lRight click to switch modes"
+      Configure-TimePercentage:
+        Name: "&6TIME-PERCENTAGE"
+        Lore:
+          - "&fReset by delay and percentage"
+          - ""
+          - "&eReset delay: &c%delay%"
+          - "&eReset percentage: &c%percentage%"
+          - ""
+          - "&a&lRight click to switch modes"
+      Flag-Menu:
+        Name: "&6Configure flags"
+        Lore:
+          - ""
+          - "&eWarns: &f%warn%"
+          - "  &eGlobal: &f%global%"
+          - "  &eActionbar: &f%actionbar%"
+          - "  &eDistance: &c%warndistance%"
+          - "&eTeleports: &f%teleports%"
+          - "  &eTo resettp: &f%resettp%"
+          - "&eReplaces: &f%replacemode%"
+      Efficiency-Lvl:
+        Name: "&6Efficiency Lvl"
+        Lore:
+          - ""
+          - "&eLevel: &c%level%"
+          - ""
+          - "&fEff. Lvl required to break"
+          - "&fmine blocks."
+          - ""
+          - "&fPermission &6revonmines.break"
+          - "&fbypasses this check!"
+      Reset-Mine:
+        Name: "&cReset mine"
+      Teleport:
+        Name: "&6Teleport to mine"
+        Lore:
+          - "&eTeleports you to the mine"
+      Delete:
+        Name: "&4&lDelete mine"
+      Start-Stop:
+        Active:
+          Name: "&aMine turned on"
+        Inactive:
+          Name: "&7Mine turned off"
+        Lore:
+          - "&eSelect if mine should reset automatically"
+      Back:
+        Name: "&4&lBack"
+        Lore:
+          - ""
+          - "&7Goes back to the mine menu"
+      Running:
+        Active:
+          Name: "&aMine is currently running"
+          Lore:
+            - "&7Displays if the mine is currently running."
+            - "&7If its not, then it will display why not."
+        Inactive:
+          Name: "&7Mine is not running because:"
+          Reasons:
+            Invalid-Region: "&cIts region is invalid"
+            Stopped: "&cIt is stopped"
+            No-Composition: "&cIt has no composition"
+            Invalid-Delay: "&cIts reset delay is %delay%"
+  Composition-Menu:
+    Title: "&eComposition: &c%chance%%"
+    Items:
+      Composition-Block:
+        Name: "%!unchangeable! internal material name%"
+        Lore:
+          - "&f%blockdata%"
+          - ""
+          - "&eSpawning chance: &c%chance%%"
+          - ""
+          - "&aLeft click me to configure"
+      Info:
+        Name: "&6Info:"
+        Lore:
+          - "&aAdd items by left/right"
+          - "&aclicking them in your inventory."
+          - ""
+          - "&cRemove items by right clicking"
+          - "&cthem in the composition list"
+  Composition-Block-Menu:
+    Title: "&eBlock chance: &c%blockChance%% / %compChance%%"
+    Items:
+      Current-Block:
+        Name: "%!unchangeable! internal material name%"
+        Lore:
+          - "&f%blockdata%"
+          - ""
+          - "&eBlock chance: &c%blockChance%%"
+          - "&eComposition chance: &c%compChance%%"
+      Change-Table:
+        Name: "&6Change loot table"
+      Configure-Table:
+        Name: "&6Configure drop chances of loot table"
+      Add-Loot-Table:
+        Active:
+          Name: "&a&lCustom drops are added"
+          Lore:
+            - ""
+            - "&fCustom drops are added on top"
+            - "&fof the default drops"
+        Inactive:
+          Name: "&7Custom drops override"
+          Lore:
+            - ""
+            - "&fDefault drops get cleared."
+            - "&fBlock only drops custom drops."
+  Change-Loot-Table-Menu:
+    Title: "&eInsert items into loot table"
+    Items:
+      Save-Table:
+        Name: "&aSave loot table"
+        Message: "%p &7&aSaved loot table."
+  Loot-Table-List-Menu:
+    Title: "&eConfigure item drop chances"
+    Items:
+      Drop-Item:
+        Name: "!unchangeable! internal material name"
+        Lore:
+          - ""
+          - "&eDrop chance: &c%chance%%"
+  Configure-Item-Drop-Chances-Menu:
+    Title: "&eDrop chance: &c%itemChance%/100%"
+    Items:
+      Current-Item: "!unchangeable! internal item"
+      Fortune:
+        Active:
+          Name: "&a&lFortune"
+          Lore:
+            - ""
+            - "&fFortune level will influence"
+            - "&fthe drop amount of this item"
+        Inactive:
+          Name: "&7Fortune"
+          Lore:
+            - ""
+            - "&fItem will not be"
+            - "&finfluenced by fortune"
+  Reset-Delay-Menu:
+    Title: "&eCurrent delay: &c%delay%"
+    Items:
+      Current-Delay:
+        Name: "&eCurrent delay: &c%delay%"
+      Switch:
+        Name: "&6Switch page"
+        Lore:
+          - ""
+          - "&eSwitch page to &6PERCENTAGE"
+  Reset-Percentage-Menu:
+    Title: "&eCurrent percentage: &c%percentage%%"
+    Items:
+      Current-Percentage:
+        Name: "&eCurrent percentage: &c%percentage%"
+      Switch:
+        Name: "&6Switch page"
+        Lore:
+          - ""
+          - "&eSwitch page to &6TIME"
+  Flags-Menu:
+    Title: "&6&lSetup mine flags"
+    Items:
+      Warn:
+        Active:
+          Name: "&a&lWarn"
+          Lore:
+            - ""
+            - "&fMine now warns on specified reset"
+            - "&fseconds and on reset"
+        Inactive:
+          Name: "&7Warn"
+          Lore:
+            - ""
+            - "&fMine does not warn"
+      Warn-Global:
+        Active:
+          Name: "&a&lWarn globally"
+          Lore:
+            - ""
+            - "&fIf &a&l'Warn' &fis enabled"
+            - "&fit now warns globally"
+        Inactive:
+          Name: "&7Warn globally"
+          Lore:
+            - ""
+            - "&fMine does not warn globally"
+      Warn-Hotbar:
+        Active:
+          Name: "&a&lBroadcast Actionbar"
+          Lore:
+            - ""
+            - "&fDisplay mine information in"
+            - "&fplayers actionbar"
+        Inactive:
+          Name: "&7Broadcast Actionbar"
+          Lore:
+            - ""
+            - "&fDisplay mine information in"
+            - "&fplayers actionbar"
+      Teleport-Players:
+        Active:
+          Name: "&a&lTeleport players"
+          Lore:
+            - ""
+            - "&fActivates teleports on reset"
+            - "&fYou can choose tp on top or"
+            - "&fto reset location of mine"
+        Inactive:
+          Name: "&7Teleport players"
+          Lore:
+            - ""
+            - "&fActivates teleports on reset"
+            - "&fYou can choose tp on top or"
+            - "&fto reset location of mine"
+      Teleport-Players-To-Reset-Location:
+        Active:
+          Name: "&aTeleport location"
+          Lore:
+            - ""
+            - "&fCurrently teleports to reset"
+            - "&flocation if specified by using"
+            - "&f/rm setresettp <mine>"
+        Inactive:
+          Name: "&2Teleport location"
+          Lore:
+            - ""
+            - "&fCurrently teleports to the"
+            - "&ftop of the mine on reset"
+      Replace-Mode:
+        Active:
+          Name: "&a&lReplaces air"
+          Lore:
+            - ""
+            - "&fOnly resets empty blocks of the mine"
+        Inactive:
+          Name: "&7Replaces all"
+          Lore:
+            - ""
+            - "&fResets all blocks of the mine"
+      Warn-Distance:
+        Name: "&6Configure warn distance"
+        Lore:
+          - "&eWarn distance: &c%distance%"
+  Efficiency-Menu:
+    Title: "&eLevel: &c%level%"
+    Items:
+      Current-Level:
+        Name: "&eEfficiency Lvl: &c%level%"
+        Lore:
+          - ""
+          - "&fPermission &6revonmines.break"
+          - "&fbypasses this check!"
+  Warn-Distance-Menu:
+    Title: "&eWarn distance: &c%distance%"
+    Items:
+      Current-Distance:
+        Name: "&eCurrent distance: &c%distance%"

@@ -1,0 +1,6 @@
+# ===== RevonMines settings (plugins/RevonMC/mines-system/config.yml) =====
+# Prefix shown before RevonMines messages. Supports & colors and &#RRGGBB.
+prefix: "&6ʀᴇᴠᴏɴᴍɪɴᴇꜱ&f»"
+
+# Current language file: lang/messages_en.yml (add your own messages_<code>.yml next to it)
+language: EN
